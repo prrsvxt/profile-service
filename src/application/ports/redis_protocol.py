@@ -1,0 +1,9 @@
+from typing import Protocol
+
+
+class RedisProtocol(Protocol):
+    async def get(self, key: str) -> str | None: ...
+
+    async def set(self, key: str, value: str, nx: bool = False, use_ttl: bool = True) -> bool | None: ...
+
+    async def delete(self, keys: list[str]) -> None: ...
